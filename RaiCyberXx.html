@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ISHAQ | Elite Intelligence Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     PREMIUM LUXURY THEME - PROFESSIONAL DARK
+     ============================================================ */
+  :root {
+    --primary: #8B5CF6;
+    --primary-dark: #6D28D9;
+    --primary-glow: rgba(139, 92, 246, 0.3);
+    --secondary: #0EA5E9;
+    --accent-gold: #F59E0B;
+    --bg-dark: #05050A;
+    --bg-elevated: #0F0F1A;
+    --bg-card: rgba(18, 18, 28, 0.85);
+    --bg-card-solid: #12121C;
+    --glass-border: rgba(139, 92, 246, 0.15);
+    --glass-border-light: rgba(255, 255, 255, 0.05);
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A1B5;
+    --text-muted: #6B6B84;
+    --success: #10B981;
+    --error: #EF4444;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.5);
+    --shadow-glow: 0 0 30px var(--primary-glow);
+    --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Premium Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-elevated); }
+  ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+  /* Glassmorphism Core */
+  .glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+    filter: brightness(1.05);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 10px 20px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--primary);
+    color: var(--text-primary);
+  }
+
+  /* Inputs */
+  .input-premium {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: var(--transition);
+    outline: none;
+  }
+
+  .input-premium:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+  }
+
+  /* Layout */
+  #main-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 100px;
+  }
+
+  /* Splash Screen - Luxury */
+  #splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s, visibility 0.8s;
+  }
+
+  #splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .splash-logo {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+    box-shadow: 0 0 60px var(--primary-glow);
+    animation: pulseGlow 2s infinite alternate;
+  }
+
+  .splash-logo svg {
+    width: 60px;
+    height: 60px;
+    color: white;
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 20px rgba(139,92,246,0.3); transform: scale(1); }
+    100% { box-shadow: 0 0 60px rgba(139,92,246,0.7); transform: scale(1.02); }
+  }
+
+  .splash-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff, var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .splash-sub {
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    font-size: 0.7rem;
+    margin-bottom: 40px;
+  }
+
+  /* Join Popup */
+  #join-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 8888;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #join-popup.show { display: flex; }
+
+  /* Sidebar */
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 280px;
+    background: var(--bg-card-solid);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--glass-border);
+    z-index: 1000;
+    padding: 28px 20px;
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .sidebar-closed { transform: translateX(-100%); }
+  .sidebar-open { transform: translateX(0); }
+
+  .sb-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+  }
+  .sb-overlay.show { display: block; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .nav-item:hover {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--text-primary);
+    transform: translateX(5px);
+  }
+
+  /* Top Navigation */
+  #topnav {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,5,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .logo-text {
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff, var(--primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Tabs */
+  .tabs-container {
+    display: flex;
+    gap: 8px;
+    background: var(--bg-card);
+    padding: 6px;
+    border-radius: 60px;
+    margin-bottom: 28px;
+    border: 1px solid var(--glass-border);
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 40px;
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(139,92,246,0.4);
+  }
+
+  /* Result Cards */
+  .result-item {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+  }
+
+  .result-header {
+    padding: 16px 20px;
+    background: rgba(139,92,246,0.08);
+    border-bottom: 1px solid var(--glass-border);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .result-row {
+    display: flex;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--glass-border-light);
+  }
+
+  .result-label {
+    width: 110px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .result-value {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .accent-text {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* Theme Panel */
+  #theme-panel {
+    position: fixed;
+    top: 70px;
+    right: 16px;
+    z-index: 700;
+    background: var(--bg-card-solid);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    width: 220px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-md);
+  }
+
+  #theme-panel.show { display: flex; }
+
+  .theme-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .theme-opt:hover { background: rgba(139,92,246,0.1); }
+  .theme-opt.active { background: rgba(139,92,246,0.2); border-left: 3px solid var(--primary); }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-panel.active { animation: fadeUp 0.4s ease; }
+
+  /* Responsive */
+  @media (max-width: 550px) {
+    #main-content { padding: 16px 12px 80px; }
+    .result-row { flex-direction: column; gap: 6px; }
+    .result-label { width: auto; }
+  }
+
+  /* Footer */
+  .footer-credit {
+    text-align: center;
+    margin-top: 32px;
+    padding: 20px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+  <div class="splash-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+  </div>
+  <div class="splash-title">ISHAQ</div>
+  <div class="splash-sub">ELITE INTELLIGENCE SUITE</div>
+  <button class="btn-primary" onclick="startApp()">ENTER SECURE NODE →</button>
+</div>
+
+<!-- Join WhatsApp Popup -->
+
+
+<!-- Sidebar Overlay -->
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar-closed">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+    <span style="font-weight: 800; font-size: 1rem;">LEGEND ISHAQ</span>
+    <button class="btn-secondary" style="padding: 6px;" onclick="closeSidebar()">✕</button>
+  </div>
+  <div style="height: 2px; background: linear-gradient(90deg, var(--primary), transparent); margin: 10px 0 20px;"></div>
+  
+  <nav style="display: flex; flex-direction: column; gap: 8px;">
+    <div class="nav-item" onclick="closeSidebar();switchTab('pk')">📍 Pakistan SIM Trace</div>
+    <div class="nav-item" onclick="closeSidebar();switchTab('india')">🇮🇳 Indian Number Info</div>
+    <div class="nav-item" onclick="closeSidebar();switchTab('history')">📜 Search History</div>
+    <div class="nav-item" onclick="closeSidebar();switchTab('about')">🏢 About Us</div>
+    <div class="nav-item" onclick="closeSidebar();switchTab('guide')">📘 Guide & Docs</div>
+  </nav>
+
+  <div style="margin-top: auto; padding-top: 24px; font-size: 0.7rem; color: var(--text-muted); text-align: center;">
+    Powered by RAI LEGEND ISHAQ<br>Elite Intelligence Network
+  </div>
+</div>
+
+<!-- Top Navigation -->
+<nav id="topnav">
+  <button class="btn-secondary" style="padding: 8px 12px;" onclick="openSidebar()">☰ MENU</button>
+  <div class="logo-text">LEGEND ISHAQ</div>
+  <button class="btn-secondary" style="padding: 8px 12px;" onclick="toggleThemePanel()">🎨</button>
+</nav>
+
+<!-- Theme Panel -->
+<div id="theme-panel">
+  <div style="font-weight: 700; margin-bottom: 12px;">LUXURY THEMES</div>
+  <div class="theme-opt active" onclick="setTheme('dark',this)"><span>⚫</span> Dark Imperial</div>
+  <div class="theme-opt" onclick="setTheme('purple',this)"><span>🟣</span> Royal Violet</div>
+  <div class="theme-opt" onclick="setTheme('cyan',this)"><span>🔷</span> Cyber Cyan</div>
+  <div class="theme-opt" onclick="setTheme('gold',this)"><span>🏆</span> Golden Prestige</div>
+  <div class="theme-opt" onclick="setTheme('light',this)"><span>☀️</span> Arctic Luxe</div>
+</div>
+
+<!-- Main Content -->
+<div id="main-content">
+
+  <!-- Profile Header -->
+  <div style="text-align: center; margin-bottom: 28px;">
+    <div style="width: 90px; height: 90px; background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 0 30px var(--primary-glow);">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+    </div>
+    <h2 style="font-size: 1.4rem;">LEGEND ISHAQ </h2>
+    <p style="color: var(--primary); font-weight: 600; letter-spacing: 0.1em;">ELITE SECURITY NODE</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-container">
+    <button class="tab-btn active" onclick="switchTab('pk')">Pakistan SIM</button>
+    <button class="tab-btn" onclick="switchTab('india')">Indian Info</button>
+    <button class="tab-btn" onclick="switchTab('history')">History</button>
+    <button class="tab-btn" onclick="switchTab('about')">About</button>
+    <button class="tab-btn" onclick="switchTab('guide')">Guide</button>
+  </div>
+
+  <!-- Pakistan SIM Panel -->
+  <div class="tab-panel active" id="panel-pk">
+    <div class="glass-card" style="padding: 24px; margin-bottom: 20px;">
+      <h3 style="margin-bottom: 6px;">Pakistan SIM Database</h3>
+      <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 20px;">Enter 03XXXXXXX or CNIC without dashes</p>
+      <input type="text" id="pk-input" class="input-premium" placeholder="e.g., 03XXXXXXXXX or 1234567890123" style="margin-bottom: 16px;">
+      <button class="btn-primary" style="width: 100%;" onclick="searchPK()">🔍 Trace Intelligence</button>
+    </div>
+    <div id="pk-result"></div>
+  </div>
+
+  <!-- Indian Info Panel -->
+  <div class="tab-panel" id="panel-india">
+    <div class="glass-card" style="padding: 24px; margin-bottom: 20px;">
+      <h3 style="margin-bottom: 6px;">Indian Mobile Intelligence</h3>
+      <p style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 20px;">Enter 10-digit Indian mobile number</p>
+      <input type="text" id="india-input" class="input-premium" placeholder="e.g., 9876543210" style="margin-bottom: 16px;">
+      <button class="btn-primary" style="width: 100%;" onclick="searchIndia()">🌐 Fetch Records</button>
+    </div>
+    <div id="india-result"></div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="tab-panel" id="panel-history">
+    <div class="glass-card" style="padding: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3>Search Logs</h3>
+        <button class="btn-secondary" onclick="clearHistory()">Clear All</button>
+      </div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <!-- About Panel -->
+  <div class="tab-panel" id="panel-about">
+    <div class="glass-card" style="padding: 28px;">
+      <h3 style="margin-bottom: 16px;">◈ LEGEND ISHAQ </h3>
+      <p style="color: var(--text-secondary); margin-bottom: 24px;">Elite digital intelligence operators providing next-generation SIM lookup tools, forensic data analysis, and cybersecurity solutions. Trusted by thousands across the subcontinent.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
+        <div><span style="color: var(--text-muted);">Founded</span><br><strong>2023</strong></div>
+        <div><span style="color: var(--text-muted);">Specialization</span><br><strong>SIM Intelligence</strong></div>
+        <div><span style="color: var(--text-muted);">Status</span><br><strong style="color: #10B981;">● Operational</strong></div>
+        <div><span style="color: var(--text-muted);">Users</span><br><strong>50K+</strong></div>
+      </div>
+      <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+        <h4>Official Channels</h4>
+        <div style="display: flex; gap: 16px; margin-top: 16px;">
+          <a href="https://whatsapp.com/channel/0029VbCXLYu2UPBKXPM5L03t" target="_blank" class="btn-secondary" style="display: inline-flex; gap: 8px;">📱 WhatsApp Channel</a>
+          <a href="https://whatsapp.com/channel/0029VbCXLYu2UPBKXPM5L03t" target="_blank" class="btn-secondary" style="display: inline-flex; gap: 8px;">▶️ YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guide Panel -->
+  <div class="tab-panel" id="panel-guide">
+    <div class="glass-card" style="padding: 28px;">
+      <h3 style="margin-bottom: 20px;">Operation Manual</h3>
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div><strong style="color: var(--primary);">Pakistan SIM Trace:</strong> Enter Pakistani mobile number (starting with 03) or CNIC (13 digits without dashes). Get owner name, address, operator details instantly.</div>
+        <div><strong style="color: var(--primary);">Indian Number Info:</strong> Enter 10-digit Indian mobile number. Retrieve name, father name, state, operator, address, and more.</div>
+        <div><strong style="color: var(--primary);">Themes & UI:</strong> Click the palette icon (top right) to switch between 5 luxury themes. Dark Imperial, Royal Violet, Cyber Cyan, Golden Prestige, Arctic Luxe.</div>
+        <div><strong style="color: var(--primary);">Data Privacy:</strong> All searches are encrypted. History is stored locally on your device. No external tracking.</div>
+      </div>
+      <div class="footer-credit" style="margin-top: 28px; border: none;">Powered by LEGEND ISHAQ  Elite API</div>
+    </div>
+  </div>
+
+  <div class="footer-credit">
+    DEVELOPED BY <strong style="color: var(--primary);">LEGEND ISHAQ </strong> | DATA PROVIDED BY LEGEND ISHAQ 
+  </div>
+</div>
+
+<script>
+  // ========== THEME SYSTEM ==========
+  const themes = {
+    dark: { '--primary': '#8B5CF6', '--primary-dark': '#6D28D9', '--bg-dark': '#05050A', '--bg-card': 'rgba(18,18,28,0.85)', '--text-primary': '#FFFFFF', '--text-secondary': '#A1A1B5' },
+    purple: { '--primary': '#A855F7', '--primary-dark': '#7E22CE', '--bg-dark': '#0A0512', '--bg-card': 'rgba(25,15,40,0.9)', '--text-primary': '#F3E8FF', '--text-secondary': '#C4B5FD' },
+    cyan: { '--primary': '#06B6D4', '--primary-dark': '#0891B2', '--bg-dark': '#05161A', '--bg-card': 'rgba(8,35,45,0.85)', '--text-primary': '#E0F2FE', '--text-secondary': '#BAE6FD' },
+    gold: { '--primary': '#F59E0B', '--primary-dark': '#D97706', '--bg-dark': '#140C02', '--bg-card': 'rgba(30,25,10,0.9)', '--text-primary': '#FFFBEB', '--text-secondary': '#FDE68A' },
+    light: { '--primary': '#2563EB', '--primary-dark': '#1D4ED8', '--bg-dark': '#F8FAFC', '--bg-card': 'rgba(255,255,255,0.85)', '--text-primary': '#0F172A', '--text-secondary': '#475569' }
+  };
+  function setTheme(name, el) {
+    const theme = themes[name];
+    if(theme) {
+      Object.entries(theme).forEach(([key, val]) => document.documentElement.style.setProperty(key, val));
+      localStorage.setItem('raix_theme', name);
+      document.querySelectorAll('.theme-opt').forEach(o => o.classList.remove('active'));
+      if(el) el.classList.add('active');
+      if(name === 'light') document.body.style.backgroundColor = '#F8FAFC';
+      else document.body.style.backgroundColor = '';
+    }
+  }
+  const savedTheme = localStorage.getItem('raix_theme') || 'dark';
+  setTheme(savedTheme, document.querySelector(`.theme-opt[onclick*="${savedTheme}"]`));
+
+  function toggleThemePanel() {
+    document.getElementById('theme-panel').classList.toggle('show');
+  }
+
+  // ========== UI HELPERS ==========
+  function playClick() { /* silent but can be added later */ }
+  function startApp() {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => { document.getElementById('join-popup').classList.add('show'); }, 500);
+  }
+  function closeJoin() { document.getElementById('join-popup').classList.remove('show'); }
+  function goJoin() { window.open('https://whatsapp.com/channel/0029VbCX9w96mYPJMGpkqZ3p', '_blank'); document.getElementById('join-popup').classList.remove('show'); }
+  function openSidebar() { document.getElementById('sidebar').classList.replace('sidebar-closed', 'sidebar-open'); document.getElementById('sb-overlay').classList.add('show'); }
+  function closeSidebar() { document.getElementById('sidebar').classList.replace('sidebar-open', 'sidebar-closed'); document.getElementById('sb-overlay').classList.remove('show'); }
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    document.getElementById(`panel-${tab}`).classList.add('active');
+    if(tab === 'history') renderHistory();
+  }
+
+  // ========== PAKISTAN API ==========
+  const PK_API = 'https://sim-info-api.wasif-ali.workers.dev/?search=';
+  async function searchPK() {
+    const val = document.getElementById('pk-input').value.trim();
+    if(!val) return;
+    const container = document.getElementById('pk-result');
+    container.innerHTML = `<div class="glass-card" style="padding: 40px; text-align: center;">⏳ Tracing Node...</div>`;
+    try {
+      const res = await fetch(PK_API + encodeURIComponent(val));
+      const json = await res.json();
+      const records = json.records || [];
+      if(json.success && records.length) {
+        let html = '';
+        records.forEach((r,i) => {
+          html += `<div class="result-item"><div class="result-header"><span>📄 RECORD ${i+1}</span></div>
+            <div class="result-row"><div class="result-label">Full Name</div><div class="result-value accent-text">${r.name || r.full_name || '—'}</div></div>
+            <div class="result-row"><div class="result-label">Mobile</div><div class="result-value">${r.mobile || val}</div></div>
+            <div class="result-row"><div class="result-label">CNIC</div><div class="result-value">${r.cnic || '—'}</div></div>
+            <div class="result-row"><div class="result-label">Address</div><div class="result-value">${r.address || '—'}</div></div>
+            <div class="result-row"><div class="result-label">Network</div><div class="result-value">${r.network || r.operator || '—'}</div></div>
+            <div class="result-header" style="border-top:1px solid var(--glass-border);"><span>🔒 Data by LEGEND ISHAQ </span></div></div>`;
+        });
+        container.innerHTML = html;
+        saveHistory({ num: val, name: records[0].name || 'Unknown', type: 'PK' });
+      } else {
+        container.innerHTML = `<div class="glass-card" style="padding: 30px; text-align: center;">⚠️ No records found for ${val}</div>`;
+      }
+    } catch(e) { container.innerHTML = `<div class="glass-card" style="padding: 30px; text-align: center;">❌ Network Error. Check connection.</div>`; }
+  }
+  document.getElementById('pk-input')?.addEventListener('keypress', e => { if(e.key === 'Enter') searchPK(); });
+
+  // ========== INDIAN API ==========
+  const IN_API = 'https://wasifali-indian-number-info.vercel.app/api?number=';
+  async function searchIndia() {
+    const val = document.getElementById('india-input').value.trim();
+    if(!val) return;
+    const container = document.getElementById('india-result');
+    container.innerHTML = `<div class="glass-card" style="padding: 40px; text-align: center;">⏳ Fetching Intelligence...</div>`;
+    try {
+      const res = await fetch(IN_API + encodeURIComponent(val));
+      const json = await res.json();
+      if(json.success && json.number_detail) {
+        const d = json.number_detail;
+        let html = `<div class="result-item"><div class="result-header"><span>🇮🇳 INDIAN PROFILE</span></div>
+          <div class="result-row"><div class="result-label">Number</div><div class="result-value">${json.number || val}</div></div>
+          <div class="result-row"><div class="result-label">Name</div><div class="result-value accent-text">${d.name || '—'}</div></div>
+          <div class="result-row"><div class="result-label">Father Name</div><div class="result-value">${d.father_name || '—'}</div></div>
+          <div class="result-row"><div class="result-label">Operator</div><div class="result-value">${d.operator || '—'}</div></div>
+          <div class="result-row"><div class="result-label">State/Circle</div><div class="result-value">${d.state || d.circle || '—'}</div></div>
+          <div class="result-row"><div class="result-label">District</div><div class="result-value">${d.district || '—'}</div></div>
+          <div class="result-row"><div class="result-label">Address</div><div class="result-value">${d.full_address || d.village_city || '—'}</div></div>
+          <div class="result-header" style="border-top:1px solid var(--glass-border);"><span>🔒 Powered by LEGEND ISHAQ </span></div></div>`;
+        container.innerHTML = html;
+        saveHistory({ num: val, name: d.name || 'Unknown', type: 'IN' });
+      } else {
+        container.innerHTML = `<div class="glass-card" style="padding: 30px; text-align: center;">⚠️ No data for ${val}</div>`;
+      }
+    } catch(e) { container.innerHTML = `<div class="glass-card" style="padding: 30px; text-align: center;">❌ API Error. Please retry.</div>`; }
+  }
+  document.getElementById('india-input')?.addEventListener('keypress', e => { if(e.key === 'Enter') searchIndia(); });
+
+  // ========== HISTORY ==========
+  let searchHistory = JSON.parse(localStorage.getItem('raix_history') || '[]');
+  function saveHistory(item) { searchHistory.unshift(item); if(searchHistory.length > 20) searchHistory.pop(); localStorage.setItem('raix_history', JSON.stringify(searchHistory)); renderHistory(); }
+  function renderHistory() {
+    const list = document.getElementById('history-list');
+    if(!searchHistory.length) { list.innerHTML = '<div style="padding: 30px; text-align: center; color: var(--text-muted);">No search logs available.</div>'; return; }
+    list.innerHTML = searchHistory.map(h => `<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--glass-border);"><div><strong>${h.num}</strong><br><span style="font-size:0.7rem; color:var(--text-muted);">${h.name}</span></div><span style="font-size:0.7rem; background: var(--primary-glow); padding: 4px 8px; border-radius: 20px;">${h.type}</span></div>`).join('');
+  }
+  function clearHistory() { searchHistory = []; localStorage.removeItem('raix_history'); renderHistory(); }
+  renderHistory();
+
+  // Close theme panel on outside click
+  document.addEventListener('click', (e) => {
+    if(!e.target.closest('#theme-panel') && !e.target.closest('[onclick*="toggleThemePanel"]')) document.getElementById('theme-panel')?.classList.remove('show');
+    if(!e.target.closest('#sidebar') && !e.target.closest('[onclick*="openSidebar"]') && !e.target.closest('#sb-overlay')) closeSidebar();
+  });
+</script>
+</body>
+</html>
